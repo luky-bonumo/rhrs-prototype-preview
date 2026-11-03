@@ -4725,6 +4725,21 @@
   function couldNotLoad(listId) {
     document.getElementById(listId).innerHTML = msgBlock('ph-cloud-slash', 'This could not load', NOT_LOADED);
   }
+  /* The server did answer, but with an error, or with something the app cannot
+     show. Unlike Could not load, which waits for an answer and reloads by
+     itself, nothing here tries again on its own, so the screen offers Try
+     again. It stands in place of the content of the screen that failed and
+     keeps that screen's header, so you know which one it was. The server's
+     short text goes in when it sends one; Send feedback takes the error code
+     with it. */
+  const GENERAL_ERROR = 'Scenes are not available right now.';
+  function generalError(listId, retry) {
+    document.getElementById(listId).innerHTML = msgBlock('ph-cloud-warning', 'Something went wrong',
+      'It is on our side, not your phone, and usually passes in a moment.',
+      { label: '<i class="ph-bold ph-arrow-clockwise ic-18"></i> Try again', act: retry },
+      GENERAL_ERROR,
+      'If it keeps happening, <button onclick="sendFeedback()">send feedback</button> and we will see what went wrong.');
+  }
 
   /* ============================================================
      NAVIGATION
@@ -8334,6 +8349,10 @@
                   /* Clear all audio, on Storage — the row in Global settings leads there. */
                   go: () => { PHONE.notifications = PHONE.microphone = true; storeDemo();
                               openGlobalSettings(); openStorage(); openAlert('clearAudio'); } },
+    /* Not an alert but its kin: the server answered with an error. A state of
+       whichever screen failed — here Script detail — and Try again loads it. */
+    generror:   { label:'General error',    group:'alerts', st:'wip',
+                  go: () => { setConn('online'); openScript('s1'); generalError('scenesList', 'renderScenes()'); } },
 
     /* ---- states the app has no route to ---- */
     lineempty:  { label:'Line edit — empty',  group:'proto', ver:1, st:'prepared',
@@ -9574,7 +9593,7 @@
     ['Writing and editing', 'editing'],
     ['Storage & offline',   'offline'],
     ['Sheets',              'sheets'],
-    ['Alerts',              'alerts'],
+    ['Alerts and errors',   'alerts'],
     ['Prototype only',      'proto']
   ];
   /* WIP until it is signed off; after that a version and whether it has been
