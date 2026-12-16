@@ -4706,17 +4706,18 @@
       if (type === 'click') toast(NEEDS_NET[el.dataset.online] || NEEDS_NET.edit);
     }, true));
 
-  /* Where the bar leads on an outage: the backend's own short text, one
-     sentence of ours about what still works, and the way to tell us. */
+  /* Where the bar leads on an outage: the backend's own short text as the one
+     headline (without the bar's full stop) — a generic one over it was a
+     headline too many, as on General error — then one sentence of ours about
+     what still works, and the way to tell us. */
   function openServiceIssue() {
     renderServiceIssue();
     showScreen('serviceScreen');
   }
   function renderServiceIssue() {
-    document.getElementById('serviceBody').innerHTML = msgBlock('ph-warning', 'Something is not working',
+    document.getElementById('serviceBody').innerHTML = msgBlock('ph-warning', CONN_ISSUE.replace(/\.$/, ''),
       'It is on our side, not your phone. Reading works; listening may stop and start.',
-      { label: '<i class="ph-bold ph-chat-circle-text ic-18"></i> Send feedback', act: 'sendFeedback()' },
-      CONN_ISSUE);
+      { label: '<i class="ph-bold ph-chat-circle-text ic-18"></i> Send feedback', act: 'sendFeedback()' });
   }
   /* A screen with nothing kept to show, when the server did not answer: the
      message stands where the content would be, in the backend's own short
@@ -8244,7 +8245,7 @@
                     st.on = st.blocked = true;
                     openGlobalSettings(); openStorage();
                   } },
-    service:    { label:'Service issue',    group:'offline', screen:'serviceScreen', ver:1, st:'prepared',
+    service:    { label:'Service issue',    group:'offline', screen:'serviceScreen', ver:1, st:'wip',
                   go: () => { setConn('issue'); openServiceIssue(); } },
     /* A script listened to part-way online and never switched on, so Listen
        has the start of the scene, says where it ends, and points to Storage &
