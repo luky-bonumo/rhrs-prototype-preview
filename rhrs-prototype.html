@@ -2604,6 +2604,7 @@
     background: var(--wine);
     box-shadow: 0 5px 18px var(--lift-wine);
   }
+  .card.featured.mine { box-shadow: 0 5px 18px var(--lift-coral); }
   .speed-row.mine .speed-opt.on {
     background: var(--coral); box-shadow: 0 4px 12px var(--lift-coral);
   }
@@ -8093,7 +8094,7 @@
     /* ---- the scripts ---- */
     scripts:    { label:'All scripts',      group:'library', screen:'scriptsScreen', ver:1, st:'prepared',
                   go: () => showScreen('scriptsScreen') },
-    detail:     { label:'Script detail',    group:'library', screen:'detailScreen', ver:1, st:'prepared',
+    detail:     { label:'Script detail',    group:'library', screen:'detailScreen', ver:1, st:'wip',
                   go: () => openScript('s1') },
 
     /* ---- getting a script in ---- */
