@@ -4729,15 +4729,16 @@
      show. Unlike Could not load, which waits for an answer and reloads by
      itself, nothing here tries again on its own, so the screen offers Try
      again. It stands in place of the content of the screen that failed and
-     keeps that screen's header, so you know which one it was. The server's
-     short text goes in when it sends one; Send feedback takes the error code
-     with it. */
-  const GENERAL_ERROR = 'Scenes are not available right now.';
+     keeps that screen's header, so you know which one it was. One headline,
+     and it names what is missing on this screen — the scenes here; a generic
+     one over a specific one was a headline too many. Send feedback takes the
+     error code with it. */
+  const GENERAL_ERROR = 'Scenes are not available right now';
   function generalError(listId, retry) {
-    document.getElementById(listId).innerHTML = msgBlock('ph-cloud-warning', 'Something went wrong',
+    document.getElementById(listId).innerHTML = msgBlock('ph-cloud-warning', GENERAL_ERROR,
       'It is on our side, not your phone, and usually passes in a moment.',
       { label: '<i class="ph-bold ph-arrow-clockwise ic-18"></i> Try again', act: retry },
-      GENERAL_ERROR,
+      null,
       'If it keeps happening, <button onclick="sendFeedback()">send feedback</button> and we will see what went wrong.');
   }
 
@@ -8330,7 +8331,7 @@
                               openGlobalSettings(); openStorage(); openAlert('clearAudio'); } },
     /* Not an alert but its kin: the server answered with an error. A state of
        whichever screen failed — here Script detail — and Try again loads it. */
-    generror:   { label:'General error',    group:'alerts', st:'wip',
+    generror:   { label:'General error',    group:'alerts', ver:1, st:'prepared',
                   go: () => { setConn('online'); openScript('s1'); generalError('scenesList', 'renderScenes()'); } },
 
     /* ---- states the app has no route to ---- */
