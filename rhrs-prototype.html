@@ -534,13 +534,17 @@
     box-shadow: 0 2px 10px rgba(var(--shadow-rgb),0.06);
   }
   .detail-header .back:active { transform: scale(0.93); }
+  /* A sub-screen's title is 22/700, the size every sub-screen uses. Script
+     detail is the exception: its title is the script's name, which runs to two
+     lines, so it stays 18/600. */
   .detail-header .h-title {
     flex: 1; text-align: center;
     font-family: var(--font-display);
-    font-weight: 600; font-size: 18px; color: var(--wine);
+    font-weight: 700; font-size: 22px; color: var(--wine);
     line-height: 1.25; padding: 0 2px;
     text-wrap: balance;
   }
+  .detail-header #detailTitle { font-weight: 600; font-size: 18px; }
   .detail-header .spacer { width: 46px; flex: 0 0 auto; }
 
   /* mode-screen header (Read / Listen / Rehearse / Evaluation) */
@@ -625,7 +629,7 @@
   }
   .scene-mark .sm-name {
     flex: 0 1 auto;
-    font-family: var(--font-display); font-weight: 600; font-size: 15px;
+    font-family: var(--font-display); font-weight: 600; font-size: 16px;
     color: var(--wine); text-align: center;
   }
 
@@ -880,15 +884,15 @@
   .le-edit-actions { display: flex; gap: 10px; margin-top: 12px; }
   .le-edit-actions button {
     flex: 1 1 0; border: none; cursor: pointer; border-radius: var(--radius-pill);
-    padding: 12px; font-family: var(--font-body); font-size: 14px; font-weight: 600;
+    padding: 15px; font-family: var(--font-body); font-size: 15px; font-weight: 600;
   }
   .le-edit-actions .save   { background: var(--wine); color: var(--white); }
-  .le-edit-actions .cancel { background: none; color: var(--wine); border: 1.5px solid var(--wine-border); }
+  .le-edit-actions .cancel { background: none; color: var(--wine); border: 1.5px solid var(--wine-border); padding: 13.5px; }
   .le-danger {
     display: flex; align-items: center; justify-content: center; gap: 9px;
     width: 100%; border: none; cursor: pointer; background: none;
     border: 1.5px solid var(--coral); border-radius: var(--radius-pill);
-    padding: 14px; margin-top: 26px;
+    padding: 13.5px; margin-top: 26px;
     font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--coral);
   }
   /* A line of explanation under a field, where the field itself cannot carry it.
@@ -929,7 +933,7 @@
     width: 100%; border: none; cursor: pointer;
     background: var(--coral); color: var(--white);
     border-radius: var(--radius-pill); padding: 15px;
-    font-family: var(--font-body); font-size: 15px; font-weight: 700;
+    font-family: var(--font-body); font-size: 15px; font-weight: 600;
     box-shadow: 0 5px 18px var(--lift-coral);
     margin: 18px 0 26px;
   }
@@ -1053,15 +1057,18 @@
   }
   .alert-ic i { font-size: 52px !important; }
   .alert-title {
-    font-family: var(--font-display); font-weight: 600; font-size: 22px;
+    font-family: var(--font-display); font-weight: 700; font-size: 22px;
     color: var(--noir); margin-bottom: 10px;
   }
   .alert-text {
-    font-size: 15px; line-height: 1.45; color: var(--text-body);
+    font-size: 16px; line-height: 1.55; color: var(--text-body);
     margin-bottom: 26px;
   }
   /* Stacked, not side by side: at this width a pair of buttons makes two narrow
-     targets and reads as a choice between equals, which an alert is not. */
+     targets and reads as a choice between equals, which an alert is not.
+     The natural-case pill has one form everywhere (C-85): 15/600, padding 15,
+     and a ghost takes its 1.5px border out of the padding, so filled and ghost
+     stand the same height whenever the label fits on one line. */
   .alert-btn {
     display: block; width: 100%; border: none; cursor: pointer;
     border-radius: var(--radius-pill); padding: 15px;
@@ -1072,7 +1079,7 @@
   .alert-btn.fill  { background: var(--coral); color: var(--white); box-shadow: 0 5px 18px var(--lift-coral); }
   /* The way out carries the same colour, so it is plainly the other half of the
      same question — only without the weight that says press me. */
-  .alert-btn.ghost { background: none; color: var(--coral); border: 1.5px solid var(--coral); }
+  .alert-btn.ghost { background: none; color: var(--coral); border: 1.5px solid var(--coral); padding: 13.5px; }
   .alert-btn:disabled { opacity: 0.4; box-shadow: none; cursor: default; transform: none; }
 
   /* ============ NOTIFICATIONS ============
@@ -1100,7 +1107,7 @@
   .notif .n-main { flex: 1 1 auto; min-width: 0; }
   .notif .n-title {
     display: block;
-    font-family: var(--font-display); font-weight: 600; font-size: 15px;
+    font-family: var(--font-display); font-weight: 600; font-size: 16px;
     color: var(--noir); margin-bottom: 3px;
   }
   .notif .n-body { display: block; font-size: 13.5px; color: var(--text-body); line-height: 1.4; }
@@ -1260,8 +1267,8 @@
   .auth-btn {
     width: 100%; border: none; cursor: pointer;
     background: var(--wine); color: var(--white);
-    border-radius: var(--radius-pill); padding: 16px;
-    font-family: var(--font-body); font-size: 15px; font-weight: 700;
+    border-radius: var(--radius-pill); padding: 15px;
+    font-family: var(--font-body); font-size: 15px; font-weight: 600;
     box-shadow: 0 5px 18px var(--lift-wine);
   }
   .auth-btn:active { transform: scale(0.98); }
@@ -1349,8 +1356,8 @@
   .wz-empty .we-sub { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
   .wz-empty .we-back {
     margin-top: 16px; background: none; border: 1.5px solid var(--coral);
-    border-radius: var(--radius-pill); padding: 9px 18px; cursor: pointer;
-    font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--coral);
+    border-radius: var(--radius-pill); padding: 13.5px 24px; cursor: pointer;
+    font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--coral);
   }
   .wz-empty .we-back::before { content: none; }
   .wz-empty .we-back:active { transform: scale(0.97); }
@@ -1445,14 +1452,14 @@
   .rec-wizard .rw-main { display: block; flex: 1 1 auto; min-width: 0; }
   .rec-wizard .rw-title {
     display: block;
-    font-family: var(--font-display); font-weight: 600; font-size: 15px;
+    font-family: var(--font-display); font-weight: 600; font-size: 16px;
     color: var(--coral); margin-bottom: 2px;
   }
   /* The count carries the neutral body colour, not a paler coral: coral on the
      coral tint measured 2.4:1 and was the weakest text on the screen. Coral is
      left to the title and the glyph, which is where it says "these are mine". */
   .rec-wizard .rw-sub  { display: block; font-size: 13px; color: var(--text-body); margin-bottom: 3px; }
-  .rec-wizard .rw-meta { display: block; font-size: 13px; font-weight: 600; color: var(--text-body); }
+  .rec-wizard .rw-meta { display: block; font-size: 13px; color: var(--text-body); }
   .rec-wizard .chevron { display: flex; flex: 0 0 auto; color: var(--coral); }
 
   /* ---------- Scroll area (mode screens) ---------- */
@@ -1522,6 +1529,9 @@
   /* ---------- Read: divider-separated lines ---------- */
   .line { padding: 18px 0 20px; border-bottom: 1px solid var(--divider); }
   .line:last-child { border-bottom: none; }
+  /* No rule above a next-scene card, the end card or a scene divider: each is
+     an edge of its own, 24px clear of the last line (as the app has it). */
+  .line:has(+ .next-scene), .line:has(+ .scene-mark) { border-bottom: none; }
   .line .line-menu-btn { margin-left: auto; }
 
   /* An outline on the ground, not a raised surface — so no glass and no fill.
@@ -2175,7 +2185,7 @@
     transform: translateX(-50%) translateY(20px);
     background: var(--noir); color: var(--white);
     padding: 11px 20px; border-radius: 999px;
-    font-size: 14px; font-weight: 500;
+    font-size: 15px; font-weight: 500;
     opacity: 0; pointer-events: none;
     transition: opacity .2s ease, transform .2s ease;
     z-index: 30; white-space: nowrap;
@@ -2305,7 +2315,7 @@
   .dash-feedback:active { transform: scale(0.985); }
   .dash-feedback .df-main { flex: 1 1 auto; min-width: 0; }
   .dash-feedback .df-title { display: block; font-size: 15px; font-weight: 600; }
-  .dash-feedback .df-sub { display: block; font-size: 12px; color: var(--on-wine-soft); margin-top: 2px; }
+  .dash-feedback .df-sub { display: block; font-size: 13px; color: var(--on-wine-soft); margin-top: 2px; }
   .dash-row2 { display: flex; gap: 14px; flex: 0 0 auto; }
   .dash-shortcut {
     position: relative;
@@ -2438,7 +2448,7 @@
   .next-scene {
     border-radius: var(--radius-lcard);
     padding: 22px 20px 20px;
-    margin: 24px 0 4px;   /* clear of the rule that ends the last line */
+    margin: 24px 0 4px;   /* the same 24px as under the previous-scene card */
     text-align: center;
   }
   .next-scene .ns-label {
@@ -2772,7 +2782,7 @@
   <div class="screen" id="scriptsScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">All scripts</span>
+      <span class="h-title cap-trim">All scripts</span>
       <!-- Two actions, so the title is centred between two 46px groups: the
            plus is for whoever runs a script somewhere, hidden for everyone else. -->
       <span style="display:flex;flex:0 0 auto;">
@@ -2792,7 +2802,7 @@
   <div class="screen" id="newScriptScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">New script</span>
+      <span class="h-title cap-trim">New script</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades">
@@ -2826,7 +2836,7 @@
   <div class="screen" id="chooseFileScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Choose a file</span>
+      <span class="h-title cap-trim">Choose a file</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades">
@@ -2842,7 +2852,7 @@
   <div class="screen" id="pasteScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Paste the text</span>
+      <span class="h-title cap-trim">Paste the text</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades">
@@ -2857,7 +2867,7 @@
   <div class="screen" id="kindScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Kind of script</span>
+      <span class="h-title cap-trim">Kind of script</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="kindBody"></div>
@@ -2866,7 +2876,7 @@
   <div class="screen" id="readingScreen">
     <div class="detail-header">
       <span class="spacer"></span>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Reading your script</span>
+      <span class="h-title cap-trim">Reading your script</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="readingBody"></div>
@@ -2875,7 +2885,7 @@
   <div class="screen" id="cantReadScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Could not read it</span>
+      <span class="h-title cap-trim">Could not read it</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="cantReadBody"></div>
@@ -2884,7 +2894,7 @@
   <div class="screen" id="impCharsScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Imported characters</span>
+      <span class="h-title cap-trim">Imported characters</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="impCharsBody"></div>
@@ -2893,7 +2903,7 @@
   <div class="screen" id="impScenesScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Imported scenes</span>
+      <span class="h-title cap-trim">Imported scenes</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="impScenesBody"></div>
@@ -2902,7 +2912,7 @@
   <div class="screen" id="impScriptScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Imported script</span>
+      <span class="h-title cap-trim">Imported script</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="impScriptBody"></div>
@@ -2911,7 +2921,7 @@
   <div class="screen" id="reqWorkingScreen">
     <div class="detail-header">
       <span class="spacer"></span>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Looking at it</span>
+      <span class="h-title cap-trim">Looking at it</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades">
@@ -2923,7 +2933,7 @@
   <div class="screen" id="reqFixedScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Fixed</span>
+      <span class="h-title cap-trim">Fixed</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="reqFixedBody"></div>
@@ -2941,7 +2951,7 @@
   <div class="screen" id="impFinishedScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Import finished</span>
+      <span class="h-title cap-trim">Import finished</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="impFinishedBody"></div>
@@ -3072,10 +3082,10 @@
        Who you are to everyone else, where the sign-in code goes, and the way
        out. Three things, so it is a screen and not a section. -->
   <div class="screen" id="accountScreen">
-    <div class="header">
-      <button class="icon-btn" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <div class="header-title cap-trim">Account</div>
-      <span style="width:42px;flex:0 0 auto;"></span>
+    <div class="detail-header">
+      <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
+      <span class="h-title cap-trim">Account</span>
+      <span style="width:46px;flex:0 0 auto;"></span>
     </div>
     <div class="scroll fades" id="accountScroll"></div>
   </div>
@@ -3126,7 +3136,7 @@
   <div class="screen" id="wizardScenesScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Recording wizard</span>
+      <span class="h-title cap-trim">Recording wizard</span>
       <span style="width:46px;flex:0 0 auto;"></span>
     </div>
     <div class="list fades" id="wizardScenesList"></div>
@@ -3139,7 +3149,7 @@
   <div class="screen" id="wizardDoneScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Scene recorded</span>
+      <span class="h-title cap-trim">Scene recorded</span>
       <span style="width:46px;flex:0 0 auto;"></span>
     </div>
     <div class="list fades" id="wizardDoneBody"></div>
@@ -3242,7 +3252,7 @@
   <div class="screen" id="globalSettingsScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Settings</span>
+      <span class="h-title cap-trim">Settings</span>
       <span style="width:46px;flex:0 0 auto;"></span>
     </div>
     <div class="gs-list fades">
@@ -3340,7 +3350,7 @@
   <div class="screen" id="licensesScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Licenses</span>
+      <span class="h-title cap-trim">Licenses</span>
       <span style="width:46px;flex:0 0 auto;"></span>
     </div>
     <div class="list fades" id="licensesBody"></div>
@@ -3353,7 +3363,7 @@
   <div class="screen" id="storageScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Storage &amp; offline</span>
+      <span class="h-title cap-trim">Storage &amp; offline</span>
       <span style="width:46px;flex:0 0 auto;"></span>
     </div>
     <div class="gs-list fades" id="storageBody"></div>
@@ -3375,7 +3385,7 @@
   <div class="screen" id="editScriptScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Edit script</span>
+      <span class="h-title cap-trim">Edit script</span>
       <span class="spacer"></span>
     </div>
     <div class="list">
@@ -3413,7 +3423,7 @@
   <div class="screen" id="peopleScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">People</span>
+      <span class="h-title cap-trim">People</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="peopleList"></div>
@@ -3425,7 +3435,7 @@
   <div class="screen" id="personScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Person</span>
+      <span class="h-title cap-trim">Person</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="personBody"></div>
@@ -3437,7 +3447,7 @@
   <div class="screen" id="castScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Cast</span>
+      <span class="h-title cap-trim">Cast</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="castList"></div>
@@ -3451,7 +3461,7 @@
   <div class="screen" id="whoYouHearScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Who you hear</span>
+      <span class="h-title cap-trim">Who you hear</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="hearBody"></div>
@@ -3463,7 +3473,7 @@
   <div class="screen" id="joinScreen">
     <div class="detail-header">
       <button class="back" onclick="goBack()" aria-label="Back"><i class="ph ph-caret-left ic-22"></i></button>
-      <span class="h-title cap-trim" style="font-size:22px;font-weight:700;">Join</span>
+      <span class="h-title cap-trim">Join</span>
       <span class="spacer"></span>
     </div>
     <div class="list fades" id="joinBody"></div>
@@ -3803,7 +3813,7 @@
             </span>
             <span class="link-right">
               <span class="speed-chip others js-speed-all">1.0x</span>
-              <i class="ph ph-caret-right ic-20"></i>
+              <i class="ph ph-caret-right ic-18"></i>
             </span>
           </button>
           <div class="set-row">
@@ -3840,7 +3850,7 @@
               <span class="set-sub js-hear-meta">1 part has two actors</span>
             </span>
             <span class="link-right">
-              <i class="ph ph-caret-right ic-20"></i>
+              <i class="ph ph-caret-right ic-18"></i>
             </span>
           </button>
         </div>
@@ -3858,7 +3868,7 @@
             </span>
             <span class="link-right">
               <span class="speed-chip others js-speed-all">1.0x</span>
-              <i class="ph ph-caret-right ic-20"></i>
+              <i class="ph ph-caret-right ic-18"></i>
             </span>
           </button>
         </div>
@@ -3870,7 +3880,7 @@
               <div class="set-label"><i class="ph-fill ph-note ic-18 lbl-ic stage"></i>Read directions</div>
               <div class="set-sub">A narrator reads them between the cues</div>
             </div>
-            <button class="toggle on" onclick="toggleNarrate('rehearse', 'stage', this)"></button>
+            <button class="toggle" onclick="toggleNarrate('rehearse', 'stage', this)"></button>
           </div>
           <div class="set-row">
             <div>
@@ -3898,7 +3908,7 @@
               <span class="set-sub js-hear-meta">1 part has two actors</span>
             </span>
             <span class="link-right">
-              <i class="ph ph-caret-right ic-20"></i>
+              <i class="ph ph-caret-right ic-18"></i>
             </span>
           </button>
         </div>
@@ -4214,7 +4224,7 @@
      line, so it is read as part of that line and never becomes a stop. */
   const narrate = {
     listen:   { stage: true,  note: false },
-    rehearse: { stage: true,  note: false }
+    rehearse: { stage: false, note: false }
   };
 
   /* Offline, Listen plays what is on the phone and stops where it ends. A ready
@@ -4953,9 +4963,12 @@
        open on it. */
     SCRIPT = sc ? (sc.items || SCENE_1) : (wholeOf(currentScript).length ? wholeOf(currentScript) : wholeOf(SCRIPTS[0]));
     wholeOpen = !sc;
-    /* Where you left off is wherever you last were — a scene, not Whole script. */
+    /* Where you left off is wherever you last were. Whole script counts too: it
+       leaves off at its first scene, and the mark follows the playhead from
+       scene to scene (leaveOffAt). */
     NOT_YET_IN.delete(currentScript.id);
     if (sc) LAST_SCENE[currentScript.id] = name;
+    else leaveOffAt(0);
     currentScene = name;
     document.querySelectorAll('.js-scene-title').forEach(el => el.textContent = name);
     currentMode = 'read';
@@ -5003,7 +5016,10 @@
       if (!playableIdx(m).includes(activeIdx)) activeIdx = firstPlayable(m);
     }
     if (m === 'listen')   renderCards('listen');
-    if (m === 'rehearse') { openOnCueLine(); renderCards('rehearse'); }
+    /* The line you were on is kept, your own included — in Rehearse that one
+       opens on the microphone (as the app does). Only opening a scene lands on
+       a cue. */
+    if (m === 'rehearse') renderCards('rehearse');
     showScreen(MODE_SCREENS[m]);
     if (m === 'rehearse') syncRehearse();
     /* Jumped, not scrolled, so the player can be squared up straight after. */
@@ -5083,9 +5099,9 @@
   function nextSceneCard() {
     const next = nextSceneTitle();
     /* The end is not a doorway, so it does not wear the filled button a doorway
-       wears — there is nothing to continue to. It still offers the one move Back
-       may not make: arriving here from the dashboard, Back goes to the dashboard,
-       not to the script. */
+       wears — there is nothing to continue to. It still offers the way back to
+       the script, as a shortcut: Back goes there too, but from the end of the
+       script the way is right here rather than up at the top. */
     if (!next) {
       return `<div class="next-scene end">
         <div class="ns-label">End of the script</div>
@@ -5195,6 +5211,7 @@
     const sc = sceneList().find(x => x.title === title);
     SCRIPT = sc.items || SCENE_1;
     currentScene = title;
+    LAST_SCENE[currentScript.id] = title;
     document.querySelectorAll('.js-scene-title').forEach(el => el.textContent = title);
     activeIdx = 0;
     playing = true;
@@ -5235,7 +5252,14 @@
   /* ============================================================
      LISTEN / REHEARSE — line cards
      ============================================================ */
+  /* In Whole script, the scene you are in is the scene of the last scene mark
+     at or above the playhead; crossing a mark moves Where you left off. */
+  function leaveOffAt(idx) {
+    for (let i = Math.min(idx, SCRIPT.length - 1); i >= 0; i--)
+      if (isSceneMark(SCRIPT[i])) { LAST_SCENE[currentScript.id] = SCRIPT[i].scene; return; }
+  }
   function renderCards(mode) {
+    if (wholeOpen) leaveOffAt(activeIdx);
     const isReh = mode === 'rehearse';
     /* Offline, Rehearse does not work at all and says so with nothing else on
        the screen. Listen plays what is on the phone and says where it ends — in
@@ -5265,7 +5289,7 @@
          the notes stay exactly as they were — what a line shows is the reader's
          setting, not a side effect of where the playhead is. */
 
-      return `<div class="lcard ${line.mine ? 'mine' : 'others'} ${isActive ? 'active' : ''}" data-idx="${idx}">
+      return `<div class="lcard ${line.mine ? 'mine' : 'others'} ${isActive ? 'active' : ''}" data-idx="${idx}" onclick="cardSelect('${mode}', ${idx}, event)">
         <div class="line-head">
           <span class="char-name cap-trim">${line.who}</span>
           ${flagsFor(line, idx)}
@@ -5309,6 +5333,17 @@
     updateTransport(mode);
   }
 
+  /* A tap on the card itself selects it and nothing more: the playhead moves
+     there, paused. It never plays — that is the card's own button or the
+     transport (the app does the same). */
+  function cardSelect(mode, idx, e) {
+    if (e.target.closest('button, a, input, textarea')) return;
+    if (idx === activeIdx) return;
+    activeIdx = idx;
+    if (playing) togglePlay(mode); else renderCards(mode);
+    if (mode === 'rehearse') syncRehearse();
+    refocusPlayer(mode);
+  }
   function cardControl(mode, idx) {
     if (idx === activeIdx) { togglePlay(mode); return; }
     activeIdx = idx;
@@ -5565,7 +5600,8 @@
      A line that is not yours plays as audio; your own line records. */
   const REH_STATES = { audio:'rehAudio', talking:'rehTalking', paused:'rehPaused', success:'rehSuccess' };
 
-  /* Entering the mode should land on a cue, not on your own line. */
+  /* Opening a scene in Rehearse lands on a cue, not on your own line. Switching
+     modes does not — it keeps the line. */
   /* A narrated stage direction is not yours to say either, so it opens the mode
      just as well as a cue does — it has no `mine`, so it falls out of the same
      filter. */
@@ -6060,9 +6096,9 @@
   const LAST_SCENE = { s1:'Opening — the kitchen argument', s2:'Act II — the arrival', s3:'Act I' };
 
   /* The most recent script of all, straight into Read. It skips Script detail
-     rather than stacking it, so Back from the scene returns to the dashboard you
-     actually came from. The three boxes under it do the opposite on purpose: they
-     open Script detail, where Where you left off is waiting. */
+     on the way in, but Back from the scene still walks up to it, because a scene
+     belongs to its script (BACK). The three boxes under it open Script detail
+     itself, where Where you left off is waiting. */
   /* Where you left off is in the scripts you are on — the first of them. */
   const lastScript = () => myScripts().find(s => !s.draft && !UNOPENED.has(s.id));
   const lastSceneOf = s => LAST_SCENE[s.id] || (s.scenes[0] && s.scenes[0].title);
@@ -7549,7 +7585,7 @@
     b.disabled = auth.resendLeft > 0;
     b.textContent = auth.resendLeft > 0 ? `Resend in ${auth.resendLeft}s` : 'Resend code';
   }
-  function authResend() { renderOtp(); startResend(); toast('Code sent'); }
+  function authResend() { renderOtp(); startResend(); }
 
   function authCodeError(msg) {
     document.getElementById('otp').classList.add('err');
