@@ -8094,7 +8094,7 @@
     /* ---- the scripts ---- */
     scripts:    { label:'All scripts',      group:'library', screen:'scriptsScreen', ver:1, st:'prepared',
                   go: () => showScreen('scriptsScreen') },
-    detail:     { label:'Script detail',    group:'library', screen:'detailScreen', ver:1, st:'wip',
+    detail:     { label:'Script detail',    group:'library', screen:'detailScreen', ver:1, st:'prepared',
                   go: () => openScript('s1') },
 
     /* ---- getting a script in ---- */
@@ -8246,7 +8246,7 @@
                     st.on = st.blocked = true;
                     openGlobalSettings(); openStorage();
                   } },
-    service:    { label:'Service issue',    group:'offline', screen:'serviceScreen', ver:1, st:'wip',
+    service:    { label:'Service issue',    group:'offline', screen:'serviceScreen', ver:1, st:'prepared',
                   go: () => { setConn('issue'); openServiceIssue(); } },
     /* A script listened to part-way online and never switched on, so Listen
        has the start of the scene, says where it ends, and points to Storage &
