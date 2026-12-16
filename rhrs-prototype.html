@@ -7381,25 +7381,6 @@
       primary: 'Record all my lines', act: 'wzConfirmAll()',
       ghost: 'Only the unrecorded ones'
     },
-    /* Android, after notifications have been refused twice. Not an error and not
-       a telling-off: the choice was made twice on purpose, and we cannot undo it
-       — only Settings can. So it says what is gone, says what still works so the
-       loss is not read as bigger than it is, and offers the one route there is.
-       Android only; on iOS this never appears. */
-    android: {
-      /* Not a crossed-out bell and not a warning triangle: both read as something
-         gone wrong, and this is an offer. The glyph is the thing on offer —
-         controls. */
-      icon: 'ph ph-play-pause',
-      /* Named for what you get, not what you lost. It says the lock screen and
-         not the car on purpose: car controls and headphone buttons ride the media
-         session and keep working either way, so offering them back would be
-         promising something that was never taken. */
-      title: 'Turn on notifications for playback controls on your lock screen',
-      text: 'Notifications are off, so rhrs has no player in the shade or on the lock screen. Playback, headphone buttons and car controls work either way — only Settings can switch the player back on.',
-      primary: 'Open settings', act: "sheetAction('Opening system settings')",
-      ghost: 'Not now'
-    },
     /* Clearing the audio this phone keeps. Nothing is lost — the takes and the
        voices live with the scripts — so no warning triangle; what it costs is
        playing without a connection, and that is what it says first. The glyph
@@ -8343,8 +8324,6 @@
                   go: () => { openAccount(); openAlert('deleteAccount'); } },
     alertdelacct2:{ label:'Delete account — with scripts', group:'alerts', ver:1, st:'prepared',
                   go: () => { openAccount(); openHandover(); openAlert('deleteAccountScripts'); } },
-    androidalert: { label:'Android playback', group:'alerts', ver:1, st:'prepared',
-                  go: () => { openScript('s1'); openScene(DEMO_SCENE); switchMode('listen'); openAlert('android'); } },
     alertclearaudio: { label:'Clear audio', group:'alerts', ver:1, st:'prepared',
                   /* Clear all audio, on Storage — the row in Global settings leads there. */
                   go: () => { PHONE.notifications = PHONE.microphone = true; storeDemo();
@@ -9228,7 +9207,7 @@
     /* The missing-audio notification and the microphone come with a part. */
     const records = castSomewhere();
     /* A permission the phone has turned off: the slashed glyph, and the one way
-       back, the phone's settings — as in Android playback. */
+       back, the phone's settings. */
     const refused = (glyph, title, sub) => `
       <button class="edit-row" onclick="toast('Opening system settings')">
         <span class="er-ic"><i class="ph ${glyph} ic-20"></i></span>
